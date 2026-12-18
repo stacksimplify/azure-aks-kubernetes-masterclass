@@ -56,7 +56,7 @@ AKS_CLUSTER_ID=$(az aks show --resource-group aks-rg3 --name aksdemo3 --query id
 echo $AKS_CLUSTER_ID
 
 # Create Azure AD Group
-DEV_AKS_GROUP_ID=$(az ad group create --display-name devaksteam --mail-nickname devaksteam --query objectId -o tsv)    
+DEV_AKS_GROUP_ID=$(az ad group create --display-name devaksteam --mail-nickname devaksteam --query id -o tsv)    
 echo $DEV_AKS_GROUP_ID
 
 # Create Role Assignment 
@@ -70,7 +70,7 @@ DEV_AKS_USER_OBJECT_ID=$(az ad user create \
   --display-name "AKS Dev1" \
   --user-principal-name aksdev1@stacksimplifygmail.onmicrosoft.com \
   --password @AKSDemo123 \
-  --query objectId -o tsv)
+  --query id -o tsv)
 echo $DEV_AKS_USER_OBJECT_ID  
 
 # Associate Dev User to Dev AKS Group
@@ -105,7 +105,7 @@ rules:
 ### Get Object Id for devaksteam AD Group
 ```
 # Get Object ID for AD Group devaksteam
-az ad group show --group devaksteam --query objectId -o tsv
+az ad group show --group devaksteam --query id -o tsv
 
 # Output
 e6dcdae4-e9ff-4261-81e6-0d08537c4cf8

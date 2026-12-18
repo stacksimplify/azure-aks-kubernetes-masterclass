@@ -75,7 +75,7 @@ echo ${AKS_VNET_SUBNET_DEFAULT_ID}
 - Create Azure AD User: aksadmin1 and associate to aksadmins ad group
 ```
 # Create Azure AD Group
-AKS_AD_AKSADMIN_GROUP_ID=$(az ad group create --display-name aksadmins --mail-nickname aksadmins --query objectId -o tsv)    
+AKS_AD_AKSADMIN_GROUP_ID=$(az ad group create --display-name aksadmins --mail-nickname aksadmins --query id -o tsv)    
 echo $AKS_AD_AKSADMIN_GROUP_ID
 
 # Create Azure AD AKS Admin User 
@@ -84,7 +84,7 @@ AKS_AD_AKSADMIN1_USER_OBJECT_ID=$(az ad user create \
   --display-name "AKS Admin1" \
   --user-principal-name aksadmin1@stacksimplifygmail.onmicrosoft.com \
   --password @AKSDemo123 \
-  --query objectId -o tsv)
+  --query id -o tsv)
 echo $AKS_AD_AKSADMIN1_USER_OBJECT_ID
 
 # Associate aksadmin User to aksadmins Group

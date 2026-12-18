@@ -21,7 +21,7 @@ AKS_CLUSTER_ID=$(az aks show --resource-group aks-rg3 --name aksdemo3 --query id
 echo $AKS_CLUSTER_ID
 
 # Create Azure AD Group
-AKS_READONLY_GROUP_ID=$(az ad group create --display-name aksreadonly --mail-nickname aksreadonly --query objectId -o tsv)    
+AKS_READONLY_GROUP_ID=$(az ad group create --display-name aksreadonly --mail-nickname aksreadonly --query id -o tsv)    
 echo $AKS_READONLY_GROUP_ID
 
 # Create Role Assignment 
@@ -35,7 +35,7 @@ AKS_READONLY_USER_OBJECT_ID=$(az ad user create \
   --display-name "AKS READ1" \
   --user-principal-name aksread1@stacksimplifygmail.onmicrosoft.com \
   --password @AKSDemo123 \
-  --query objectId -o tsv)
+  --query id -o tsv)
 echo $AKS_READONLY_USER_OBJECT_ID
 
 # Associate aksread1 User to aksreadonly Group in Azure AD
@@ -69,7 +69,7 @@ rules:
 ### Get Object Id for aksreadonly AD Group
 ```
 # Get Object ID for AD Group aksreadonly
-az ad group show --group aksreadonly --query objectId -o tsv
+az ad group show --group aksreadonly --query id -o tsv
 
 # Output
 e808215d-d159-49ba-8bb6-9661ba478842
